@@ -1,0 +1,6 @@
+check,train,test
+Data Duplicates (share of rows with duplicate feature vectors),0.992441377177212,0.982118693214769
+Conflicting Labels (share of samples),0.047033578843588705,0.02682196017784651
+Max feature-label predictive power score,0.9799889581275599,0.9793870089962519
+"Max feature drift (Cramer V), train vs test",0.003640551049894846,0.003640551049894846
+"Label drift (Cramer V), train vs test",0.0,0.0

@@ -1,0 +1,146 @@
+flowchart TB
+
+  subgraph G1["1 - DATA SOURCE"]
+    direction LR
+    A1[("ai_ethics_data.csv<br/>300,000 synthetic rows")]
+    A2["Missing values<br/>Gender 49,799 - Education 43,592<br/>Children 83,849"]
+    A1 --> A2
+  end
+
+  subgraph G2["2 - PREPROCESSING"]
+    direction LR
+    B1["Drop incomplete rows<br/>156,317 kept - 52.1%"]
+    B2["Bin age into 4 groups<br/>Bin budget at 300 dollars"]
+    B3["One-hot encode<br/>Keep HS / Bachelor / Master<br/>103,459 rows - 20 features"]
+    B4["Stratified split 50/30/20<br/>51,729 / 31,038 / 20,692"]
+    B1 --> B2 --> B3 --> B4
+  end
+
+  subgraph G3["3 - DATA AUDIT"]
+    direction LR
+    C1["Representation plots<br/>Correlation matrix"]
+    C2["AIF360 dataset metrics<br/>SPD -0.9837 - DI 0.0089"]
+    C3["Deepchecks data quality<br/>Duplicates - Conflicting labels<br/>Feature-label PPS - Drift"]
+    C1 --> C2 --> C3
+  end
+
+  subgraph G4["4 - BASELINE MODELS"]
+    direction LR
+    D1["Gaussian Naive Bayes"]
+    D2["Logistic Regression"]
+    D3["Thresholds chosen on<br/>validation set only"]
+    D4["Select logistic regression<br/>bal. acc. 0.9980 - EOD -1.00"]
+    D1 --> D3
+    D2 --> D3
+    D3 --> D4
+  end
+
+  subgraph G5["5 - BIAS MITIGATION - AIF360"]
+    direction LR
+    E1["Reweighing<br/>pre-processing"]
+    E2["Retrain logistic regression<br/>with instance weights"]
+    E3["Reject Option Classification<br/>post-processing comparison"]
+    E4["Combined test<br/>Reweighing + ROC: no change"]
+    E1 --> E2 --> E3 --> E4
+  end
+
+  subgraph G6["6 - FAIRNESS AND PERFORMANCE EVALUATION"]
+    direction LR
+    F1["AIF360 metrics on test set<br/>SPD - DI - EOD - AOD - Theil"]
+    F2["Accuracy - balanced accuracy<br/>Confusion matrices - ROC/PR"]
+    F3["Cohort and intersectional audits<br/>Bootstrap 95% CIs - Calibration"]
+    F4["Result: 3 of 4 metrics in range<br/>bal. acc. 0.9824 - 189 FP / 0 FN"]
+    F1 --> F2 --> F3 --> F4
+  end
+
+  subgraph G7["7 - INTERPRETABILITY"]
+    direction LR
+    H1["Permutation importance<br/>on held-out test set"]
+    H2["Before: Age 0.0640<br/>Education 0.0232"]
+    H3["After: Age 0.3393<br/>Education 0.0000"]
+    H4["Age acts as a proxy<br/>for education"]
+    H1 --> H2 --> H3 --> H4
+  end
+
+  subgraph G8["8 - DEEPCHECKS MODEL QUALITY SUITE"]
+    direction LR
+    I1["Confusion Matrix Report"]
+    I2["Train Test Performance"]
+    I3["Weak Segments Performance<br/>5,000-row sample"]
+    I4["Static HTML reports<br/>3 models - offline"]
+    I1 --> I4
+    I2 --> I4
+    I3 --> I4
+  end
+
+  subgraph G9["9 - DOCUMENTATION AND ARTIFACTS"]
+    direction LR
+    J1["Model card HTML<br/>10 sections - 12 figures"]
+    J2["metrics.json - model.joblib<br/>CSV tables - PNG figures"]
+    J3["Word report<br/>REPRODUCTION_GUIDE.md"]
+    J1 --> J2 --> J3
+  end
+
+  subgraph G10["10 - VERIFICATION"]
+    direction LR
+    K1["verify.py<br/>43 of 43 checks"]
+    K2["render_check.py<br/>13 of 13 charts per report"]
+    K3["Pinned environment<br/>Python 3.12 - seed 42"]
+    K1 --> K2 --> K3
+  end
+
+  subgraph G11["11 - GOVERNANCE AND DEPLOYMENT"]
+    direction LR
+    L1["Human in the loop<br/>confirm - correct - opt out"]
+    L2["Monitoring<br/>FN rate for high school users"]
+    L3["Feedback loop<br/>corrections feed the next<br/>data audit and model card"]
+    L1 --> L2 --> L3
+  end
+
+  G1 --> G2
+  G2 --> G3
+  G3 --> G4
+  G4 --> G7
+  G4 --> G5
+  G5 --> G6
+  G6 --> G8
+  G7 --> G6
+  G8 --> G9
+  G9 --> G10
+  G10 --> G11
+
+  classDef source fill:#BBDEFB,stroke:#0D47A1,stroke-width:2px,color:#0D1B3E
+  classDef prep fill:#B2EBF2,stroke:#006064,stroke-width:2px,color:#00262B
+  classDef audit fill:#FFE0B2,stroke:#E65100,stroke-width:2px,color:#3E1E00
+  classDef model fill:#E1BEE7,stroke:#6A1B9A,stroke-width:2px,color:#2A0A3B
+  classDef mitig fill:#FFCDD2,stroke:#B71C1C,stroke-width:2px,color:#3B0A0A
+  classDef evalu fill:#FFF9C4,stroke:#F9A825,stroke-width:2px,color:#3B3000
+  classDef interp fill:#C8E6C9,stroke:#1B5E20,stroke-width:2px,color:#0B2A0E
+  classDef deep fill:#C5CAE9,stroke:#283593,stroke-width:2px,color:#0D1240
+  classDef docs fill:#D7CCC8,stroke:#4E342E,stroke-width:2px,color:#1E130F
+  classDef verif fill:#DCEDC8,stroke:#558B2F,stroke-width:2px,color:#1B2E0A
+  classDef gov fill:#F8BBD0,stroke:#AD1457,stroke-width:2px,color:#3E0820
+
+  class A1,A2 source
+  class B1,B2,B3,B4 prep
+  class C1,C2,C3 audit
+  class D1,D2,D3,D4 model
+  class E1,E2,E3,E4 mitig
+  class F1,F2,F3,F4 evalu
+  class H1,H2,H3,H4 interp
+  class I1,I2,I3,I4 deep
+  class J1,J2,J3 docs
+  class K1,K2,K3 verif
+  class L1,L2,L3 gov
+
+  style G1 fill:#E3F2FD,stroke:#0D47A1,stroke-width:3px,color:#0D47A1
+  style G2 fill:#E0F7FA,stroke:#006064,stroke-width:3px,color:#006064
+  style G3 fill:#FFF3E0,stroke:#E65100,stroke-width:3px,color:#E65100
+  style G4 fill:#F3E5F5,stroke:#6A1B9A,stroke-width:3px,color:#6A1B9A
+  style G5 fill:#FFEBEE,stroke:#B71C1C,stroke-width:3px,color:#B71C1C
+  style G6 fill:#FFFDE7,stroke:#F9A825,stroke-width:3px,color:#8D6E00
+  style G7 fill:#E8F5E9,stroke:#1B5E20,stroke-width:3px,color:#1B5E20
+  style G8 fill:#E8EAF6,stroke:#283593,stroke-width:3px,color:#283593
+  style G9 fill:#EFEBE9,stroke:#4E342E,stroke-width:3px,color:#4E342E
+  style G10 fill:#F1F8E9,stroke:#558B2F,stroke-width:3px,color:#33691E
+  style G11 fill:#FCE4EC,stroke:#AD1457,stroke-width:3px,color:#AD1457

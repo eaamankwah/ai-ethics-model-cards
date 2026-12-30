@@ -1,0 +1,23 @@
+Average Score Per Sample,Feature1,Feature1 Range,Feature2,Feature2 Range,% of Data
+98.38709677419355,Age_66-92,[1],,,8.68
+98.58044164037855,Education_Level_High School Grad,[1],,,25.36
+99.23371647509579,Age_18-24,[0],Age_25-44,[0],26.1
+99.367850692354,Age_18-24,[0],Recommended_Activity_Explore: Visit a park,[0],66.44
+99.3708807669263,Age_18-24,[0],Recommended_Activity_Explore: Go sightseeing,[0],66.76
+99.37909624008279,Age_18-24,[0],Age_45-65,[0],57.98
+99.37924918711204,Age_18-24,[0],Recommended_Activity_Explore: Hike,[0],67.66
+99.39068100358423,Age_18-24,[0],Gender_Female,[0],55.8
+99.40810890796094,Age_18-24,[0],Recommended_Activity_Learn: Visit a library,[0],67.58
+99.49029126213593,Recommended_Activity_Explore: Visit a park,[0],Recommended_Activity_Explore: Go sightseeing,[0],82.4
+99.49579831932773,Recommended_Activity_Explore: Visit a park,[0],Recommended_Activity_Explore: Hike,[0],83.3
+99.4958481613286,Recommended_Activity_Explore: Go sightseeing,[0],Gender_Female,[0],67.44
+99.49614700652045,Recommended_Activity_Explore: Visit a park,[0],Gender_Female,[0],67.48
+99.4977278163119,Recommended_Activity_Explore: Hike,[0],Recommended_Activity_Explore: Go sightseeing,[0],83.62
+99.5023419203747,Recommended_Activity_Explore: Hike,[0],Gender_Female,[0],68.32
+99.51934631098294,Recommended_Activity_Explore: Visit a park,[0],Recommended_Activity_Learn: Visit a library,[0],83.22
+99.52118745511132,Recommended_Activity_Explore: Go sightseeing,[0],Recommended_Activity_Learn: Visit a library,[0],83.54
+99.52629085741354,Recommended_Activity_Explore: Hike,[0],Recommended_Activity_Learn: Visit a library,[0],84.44
+99.53866432337433,Recommended_Activity_Explore: Visit a park,[0],,,91.04
+99.54028021015762,Recommended_Activity_Explore: Go sightseeing,[0],,,91.36
+99.54103671706264,Gender_Female,[0],,,74.08
+99.54476479514416,Recommended_Activity_Explore: Hike,[0],,,92.26

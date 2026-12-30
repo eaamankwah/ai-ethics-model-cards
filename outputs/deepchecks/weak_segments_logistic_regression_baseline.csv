@@ -1,0 +1,26 @@
+Average Score Per Sample,Feature1,Feature1 Range,Feature2,Feature2 Range,% of Data
+98.1981981981982,Education_Level_High School Grad,[1],Recommended_Activity_Play: Go shopping,[0],13.32
+99.05362776025237,Education_Level_Bachelor’s Degree,[0],Education_Level_Master’s Degree,[0],25.36
+99.05362776025237,Education_Level_High School Grad,[1],,,25.36
+99.11504424778761,Education_Level_Bachelor’s Degree,[0],Age_25-44,[1],24.86
+99.20760697305863,Education_Level_Master’s Degree,[0],Age_25-44,[1],25.24
+99.27498705334024,Age_18-24,[0],Education_Level_Bachelor’s Degree,[0],38.62
+99.31758530183727,Age_18-24,[0],Education_Level_Master’s Degree,[0],38.1
+99.40602460755197,Education_Level_Bachelor’s Degree,[0],Recommended_Activity_Play: Go shopping,[0],47.14
+99.43453675511091,Education_Level_Master’s Degree,[0],Recommended_Activity_Play: Go shopping,[0],45.98
+99.49817518248175,Age_25-44,[1],Recommended_Activity_Explore: Go sightseeing,[0],43.84
+99.50293718933574,Age_25-44,[1],Recommended_Activity_Play: Go shopping,[0],44.26
+99.55062911923308,Age_18-24,[0],Recommended_Activity_Explore: Go sightseeing,[0],66.76
+99.55375253549695,Age_25-44,[1],,,49.3
+99.55375253549695,Age_18-24,[0],Age_25-44,[1],49.3
+99.55541441727533,Education_Level_Bachelor’s Degree,[0],,,62.98
+99.55581877405982,Age_18-24,[0],Recommended_Activity_Play: Go shopping,[0],67.54
+99.55660656222288,Age_18-24,[0],Recommended_Activity_Explore: Hike,[0],67.66
+99.57841483979765,Recommended_Activity_Explore: Go sightseeing,[0],Recommended_Activity_Play: Go shopping,[0],71.16
+99.58319974350754,Education_Level_Master’s Degree,[0],,,62.38
+99.58368026644463,Recommended_Activity_Explore: Hike,[0],Recommended_Activity_Play: Go shopping,[0],72.06
+99.60212201591511,Age_18-24,[0],,,75.4
+99.62406015037594,Recommended_Activity_Play: Go shopping,[0],,,79.8
+99.6412341545085,Recommended_Activity_Explore: Go sightseeing,[0],Recommended_Activity_Explore: Hike,[0],83.62
+99.67162872154115,Recommended_Activity_Explore: Go sightseeing,[0],,,91.36
+99.67483199653154,Recommended_Activity_Explore: Hike,[0],,,92.26

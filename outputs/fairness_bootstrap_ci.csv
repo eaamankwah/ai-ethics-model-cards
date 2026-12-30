@@ -1,0 +1,7 @@
+model,metric,estimate,ci_low,ci_high
+Before (baseline LR),statistical_parity_difference,-0.9928552870875552,-0.9941518375901799,-0.991457886694621
+Before (baseline LR),equal_opportunity_difference,-1.0,-1.0,-1.0
+Before (baseline LR),average_odds_difference,-0.5217391304347826,-0.540407452907453,-0.5043468890554722
+After (Reweighing + LR),statistical_parity_difference,-0.9492374623141413,-0.9548658016365985,-0.9431952010915794
+After (Reweighing + LR),equal_opportunity_difference,0.0,0.0,0.0
+After (Reweighing + LR),average_odds_difference,-0.00421198240658676,-0.02325372386702285,0.012513117142538801
