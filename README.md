@@ -267,7 +267,7 @@ flowchart TB
 ## 5. Repository Structure
 
 ```text
-ai-ethics-fairness-model-card-toolkit/
+./
 |-- README.md                          This file
 |-- AI_Ethics_Project.ipynb            Executed notebook (submission file name)
 |-- ai_ethics_data.csv                 Synthetic dataset, 300,000 rows
@@ -279,6 +279,8 @@ ai-ethics-fairness-model-card-toolkit/
 |-- verify.py                          43 acceptance checks
 |-- render_check.py                    Optional real-browser render test (Firefox + selenium)
 |-- model_card.html                    Ten-section model card
+|-- .gitignore                         Python gitignore file
+|-- License                            MIT License
 |-- docs/
 |   |-- IDOOU_AI_Ethics_Report.pdf    Full 40-page report
 |   |-- architecture.mmd               Mermaid source of the diagram
